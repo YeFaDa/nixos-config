@@ -52,7 +52,7 @@
 
 let
   # deb 文件名中的 build hash，升级时需同步修改
-  buildHash = "c7b525f3";
+  buildHash = "0f347fd9";
 
   selectSystem = attrs:
     attrs.${stdenv.hostPlatform.system}
@@ -61,17 +61,17 @@ let
   source = selectSystem {
     x86_64-linux = {
       arch = "x64";
-      hash = "sha256-EhSa2MDNdI/VBi2PYseCfWiNgJVCetqZsa6ecBmJdSM=";
+      hash = "sha256-Lu/l4ed3vIQSuL/mC5rLTMuiBZWopO7a8SARnjoVbeg=";
     };
     aarch64-linux = {
       arch = "arm64";
-      hash = "sha256-VhgiV4Q104KgbQoLB5pLFX9otYjJ/nLVieKoiy/RVfo=";
+      hash = "sha256-0HhcAFdMEZFLkQKTYjnUzSnV+q7Y7EgPeM8zwdDy6f0=";
     };
   };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "workbuddy";
-  version = "5.6.2.40046327";
+  version = "5.11.6.44396970";
 
   src = fetchurl {
     url = "https://download.codebuddy.cn/workbuddy/saas/linux-${source.arch}-deb/WorkBuddy-linux-${source.arch}-deb-${finalAttrs.version}-${buildHash}.deb";
@@ -144,7 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # 内置 node/python 运行时（约 595 MB），默认不保留。
     # 自带 Electron、app.asar 及其 unpacked 原生模块全部保持原样：
-    # Electron 37 与 better-sqlite3 12.8.0 的 ABI 136 本来就是配套的。
+    # 原生模块的 ABI 由官方 deb 与自带 Electron 配套保证。
     ${lib.optionalString (!keepBundledRuntime) ''
       rm -rf opt/WorkBuddy/resources/runtime
     ''}

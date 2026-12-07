@@ -7,14 +7,15 @@
   certifi,
   rich,
   typing-extensions,
+  requests,
+  prompt-toolkit,
   pythonOlder,
   testers,
 }:
 
 buildPythonPackage (finalAttrs: {
-  __structuredAttrs = true;
   pname = "ww-manager";
-  version = "2.1.12";
+  version = "2.4.2";
   pyproject = true;
 
   disabled = pythonOlder "3.9";
@@ -23,7 +24,7 @@ buildPythonPackage (finalAttrs: {
     owner = "timetetng";
     repo = "wutheringwaves-cli-manager";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1BYcPAzsFVUHXHqPKOLrQwTEJcX4OIxAkJDMN3BNS3M=";
+    hash = "sha256-aU66p3ZhGRWRQ88TlmsBzAqlu7tIg5PvZgK7wGL9/ok=";
   };
 
   build-system = [
@@ -32,9 +33,11 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     certifi
+    requests
     rich
     typer
     typing-extensions
+    prompt-toolkit
   ];
 
   # upstream ships no tests

@@ -56,11 +56,11 @@
 }:
 stdenvNoCC.mkDerivation {
   pname = "wechat-bin";
-  version = "4.1.13.23";
+  version = "4.1.13";
 
   src = fetchurl {
     url = "https://dldir1.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb";
-    hash = "sha256-oNuMru6NHmz+CqXOWHECcPjXSpD/SSD1Oj/CKqCVb+k=";
+    hash = "sha256-1bIcbiEYaliywv1BcSpO+Q+UUnNZMaa4UA6FxbCROws=";
   };
 
   nativeBuildInputs = [
@@ -126,7 +126,9 @@ stdenvNoCC.mkDerivation {
   unpackPhase = ''
     runHook preUnpack
     mkdir -p wechat-deb
-    dpkg-deb -x "$src" wechat-deb
+    # 上游 deb 给 WeChatAppEx_sandbox 设了 setuid 位；沙箱内非 root 无法还原，
+    # --no-same-permissions 丢弃 setuid/setgid，避免 tar 报 Operation not permitted。
+    dpkg-deb --fsys-tarfile "$src" | tar -x --no-same-owner --no-same-permissions -C wechat-deb
     cd wechat-deb
     runHook postUnpack
   '';

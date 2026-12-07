@@ -28,11 +28,6 @@
     (final: prev: {
       zcode = final.callPackage ./pkgs/zcode { };
     })
-    # 本地包 alter-zero：上游只发预编译二进制，依赖面仅 glibc/libgcc，
-    # 用 autoPatchelfHook 接入系统 nixpkgs；定义见 pkgs/alter-zero。
-    (final: prev: {
-      alter-zero = final.callPackage ./pkgs/alter-zero { };
-    })
     # 本地包 workbuddy：腾讯 CodeBuddy 桌面版，官方 deb 重打包（原 ~/workbuddy-nix）。
     # 自带 Electron + 官方 app.asar；默认删 resources/runtime（约 595 MB），
     # Nix store 内 chrome-sandbox 无法 setuid，默认加 --no-sandbox。
@@ -360,7 +355,7 @@ environment.systemPackages = with pkgs; [
   xwayland
   wpsoffice-cn
 
-  inputs.antigravity-nix.packages.x86_64-linux.default
+  inputs.antigravity-flake.packages.x86_64-linux.antigravity
 
   # —— 2026-10-21 自 nix profile 迁入 ——
   # 背景：profile 时代每个来源各钉各的 nixpkgs（光 registry 的 flake:nixpkgs
@@ -371,16 +366,14 @@ environment.systemPackages = with pkgs; [
   # 外部 flake 包（input 均已 inputs.nixpkgs.follows，见 flake.nix）
   inputs.codex-desktop-linux.packages.x86_64-linux.default
   inputs.llm-agents.packages.x86_64-linux.opencode2
-  inputs.llm-agents.packages.x86_64-linux.prime-agent
-  inputs.omp-nix.packages.x86_64-linux.default
+  #inputs.llm-agents.packages.x86_64-linux.prime-agent
+  #inputs.omp-nix.packages.x86_64-linux.default
   # Kimi Code CLI 已加本地补丁（见上方 overlay 与 pkgs/kimi-code）
   # kimi-code
   # NUR 包（经上方 nixpkgs.overlays 的 inputs.nur.overlays.default 进入 pkgs.nur）
   nur.repos.Sittymin.qoder-cn
   # zcode 已 vendor 到 pkgs/zcode（见上方 overlay）
   zcode
-  # alter-zero 已 vendor 到 pkgs/alter-zero（见上方 overlay）
-  #alter-zero
   # workbuddy 已 vendor 到 pkgs/workbuddy（见上方 overlay）
   workbuddy
   # 以下原为 registry nixpkgs 包（各自锁过不同的 nixpkgs），统一到系统实例
@@ -421,25 +414,26 @@ environment.systemPackages = with pkgs; [
   # 注：profile 里的 temurin-bin-21-1 与 temurin-bin-21 是同一个 store 路径
   # （不同锁装了两遍），已去重。
 ];
-#字体设置，不用改了
+#字体设置：英文 Google Sans Code 优先 / 中文 Noto CJK 优先 / Source Han 兜底
 fonts = {
 	fontDir.enable = true;
 	packages = with pkgs; [
-	#source-sans
-	#source-serif
+	# 英文首选：GoogleSansCode Nerd Font（Nerd Fonts 补丁版）
+	# 中文首选：Noto Sans/Serif CJK SC（Google Noto 系列）
+	# Source Han 仅作缺字兜底
 	source-han-sans
 	source-han-serif
 	noto-fonts
   noto-fonts-cjk-sans
   noto-fonts-cjk-serif
 	noto-fonts-color-emoji
-	nerd-fonts.jetbrains-mono
+	nerd-fonts.googlesanscode
 ];
 fontconfig.defaultFonts = {
 	emoji = [ "Noto Color Emoji" ];
-	monospace = [ "JetBrainsMono Nerd Font" ];
-	serif = [ "Source Han Serif SC" "Noto Serif CJK SC" "DejaVu Serif" ];
-  sansSerif = [ "Source Han Sans SC" "Noto Sans CJK SC" "DejaVu Sans" ];
+	monospace = [ "GoogleSansCode Nerd Font Mono" "DejaVu Sans Mono" ];
+	serif = [ "GoogleSansCode Nerd Font" "Noto Serif CJK SC" "Source Han Serif SC" "DejaVu Serif" ];
+  sansSerif = [ "GoogleSansCode Nerd Font" "Noto Sans CJK SC" "Source Han Sans SC" "DejaVu Sans" ];
   };
 
 };

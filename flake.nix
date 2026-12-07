@@ -54,10 +54,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # OMP（Oh My Pi）harness。自 nix profile 迁入后改由系统 nixpkgs 构建
-    omp-nix = {
+    /*omp-nix = {
       url = "github:yuxqiu/omp-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
+    };*/
     # Kimi Code CLI（MoonshotAI）。上游 flake 自带 pnpm 依赖与 SEA 打包，
     # follows 后由系统 nixpkgs（nodejs_24 24.21.0 ≥ 上游要求 24.15.0）构建。
     # 钉在 2.7.0 发布 tag（a5e355e，2026-11-19），含 #4949/#4953 修复；
@@ -71,17 +71,17 @@
       url = "github:YeFaDa/flclash-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    denial = {
+    /*denial = {
       url = "github:YeFaDa/denial.nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
+    };*/
     # Astral Game（本地打包：预编译 bundle + TUN 提权 module）
     /*astral-game = {
       url = "git+file:///home/yz/astral-game.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };*/
-    antigravity-nix = {
-          url = "github:jacopone/antigravity-nix";
+    antigravity-flake = {
+          url = "github:Hy4ri/antigravity-flake";
           inputs.nixpkgs.follows = "nixpkgs";
         };
   };

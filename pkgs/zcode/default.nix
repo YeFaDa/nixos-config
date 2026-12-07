@@ -52,11 +52,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zcode";
-  version = "3.18.2";
+  version = "3.19.1";
 
   src = fetchurl {
     url = "https://cdn-zcode.z.ai/zcode/electron/releases/${finalAttrs.version}/linux-x64/ZCode-${finalAttrs.version}-linux-x64.deb";
-    hash = "sha256-p+Bm7rAY0V5ANUahTdNpIiD8mXZ2mx81JaBiDPqXT3M=";
+    hash = "sha256-66y95wLtxBevLUjdpXpXoRaQpbrOnpYD6Ig1ut1FavY=";
   };
 
   nativeBuildInputs = [
